@@ -38,11 +38,10 @@
       const mine = found[story.id] || {};
       const endings = endingsOf(story)
         .sort(([, a], [, b]) => (a.ending === "win" ? -1 : b.ending === "win" ? 1 : 0))
-        .map(([id, n]) => {
+        .map(([id, n], i) => {
           const got = mine[id];
           const kind = n.ending === "win" ? "win" : "death";
-          const icon = kind === "win" ? "✦" : SKULL;
-          return `<li class="end ${got ? kind : "unknown"}"><span class="end-icon">${got ? icon : "?"}</span>${got ? n.title : "??????"}</li>`;
+          return `<li class="end ${got ? kind : "unknown"}">${i + 1} - ${got ? n.title : ""}</li>`;
         })
         .join("");
       const count = Object.keys(mine).length;

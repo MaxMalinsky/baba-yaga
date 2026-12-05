@@ -6,12 +6,13 @@ body {
   margin: 0;
   background: #000;
   color: #fff;
-  font-family: sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
   font-size: 16px;
+  line-height: 1.5;
 }
 
 .screen { max-width: 640px; margin: 0 auto; padding: 16px; }
-.draft-label { margin: 0; padding: 4px 8px; background: #444; color: #fff; font-size: 12px; }
+.draft-label { margin: 0; font-weight: 600; padding: 4px 8px; background: #444; color: #fff; font-size: 12px; }
 
 img.pixel { display: block; width: 100%; height: auto; }
 
@@ -19,11 +20,12 @@ img.pixel { display: block; width: 100%; height: auto; }
 .credit { color: #aaa; font-size: 14px; }
 
 .char-list { display: grid; gap: 8px; }
-.char-row { display: flex; gap: 8px; text-align: left; padding: 6px; background: #222; color: #fff; border: 1px solid #666; }
+.char-row { display: flex; gap: 10px; text-align: left; padding: 8px; background: #222; color: #fff; border: 1px solid #666; border-radius: 6px; font: inherit; }
 .char-portrait { flex: 0 0 48px; }
 .char-info { display: flex; flex-direction: column; }
+.char-name { font-weight: 700; font-size: 17px; }
 .char-name .num { display: none; }
-.ends { list-style: none; margin: 4px 0 0; padding: 0; font-size: 13px; }
+.ends { list-style: none; margin: 4px 0 0; padding: 0; font-size: 14px; color: #bbb; }
 .link-btn { margin-right: 8px; }
 
 .status-bar { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
@@ -38,7 +40,10 @@ img.pixel { display: block; width: 100%; height: auto; }
 .line .tag { font-weight: bold; }
 
 .choices { display: grid; gap: 4px; justify-items: start; }
-.choice .num { margin-right: 6px; }
+.choice .num { margin-right: 6px; font-weight: 700; }
 
 .banner { font-size: 22px; margin: 0 0 4px; }
 .end-title { font-weight: bold; }
+
+button { font: inherit; border-radius: 6px; padding: 4px 10px; }
+img.pixel { border-radius: 4px; }

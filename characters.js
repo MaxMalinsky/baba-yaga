@@ -2,9 +2,9 @@
 
 const stick = (head, extra = "") => `
   <svg viewBox="0 0 100 100">
-    <circle cx="50" cy="30" r="14" fill="${head}" stroke="#fff" stroke-width="2"/>
+    <circle cx="50" cy="30" r="14" fill="${head}" stroke="#fff" stroke-width="3"/>
     <circle cx="45" cy="28" r="1.5"/><circle cx="55" cy="28" r="1.5"/>
-    <path d="M50 44 V72 M50 52 L34 62 M50 52 L66 62 M50 72 L38 92 M50 72 L62 92" stroke="#fff" stroke-width="3" fill="none"/>
+    <path d="M50 44 V72 M50 52 L34 62 M50 52 L66 62 M50 72 L38 92 M50 72 L62 92" stroke="#fff" stroke-width="4" fill="none"/>
     ${extra}
   </svg>`;
 
@@ -13,8 +13,8 @@ const PORTRAITS = {
   prince: stick("#fff", `<rect x="40" y="10" width="20" height="8" fill="gold" stroke="#fff"/>`),
   cat: `
     <svg viewBox="0 0 100 100">
-      <circle cx="50" cy="50" r="24" fill="#999" stroke="#fff" stroke-width="2"/>
-      <path d="M30 36 L32 16 L44 28 Z M70 36 L68 16 L56 28 Z" fill="#999" stroke="#fff" stroke-width="2"/>
+      <circle cx="50" cy="50" r="24" fill="#999" stroke="#fff" stroke-width="3"/>
+      <path d="M30 36 L32 16 L44 28 Z M70 36 L68 16 L56 28 Z" fill="#999" stroke="#fff" stroke-width="3"/>
       <circle cx="42" cy="46" r="3" fill="green"/><circle cx="58" cy="46" r="3" fill="green"/>
       <path d="M44 60 Q50 64 56 60" stroke="#fff" fill="none"/>
     </svg>`,
