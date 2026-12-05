@@ -3,56 +3,51 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Baba Yaga</title>
-  <link rel="stylesheet" href="style.css">
+  <title>Baba Yaga (rough draft)</title>
+  <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
+  <p class="draft-label">ROUGH DRAFT</p>
+
   <!-- Title -->
   <main id="title" class="screen">
-    <div class="title-wrap">
-      <div id="title-art" class="title-art"></div>
-      <h1>BABA YAGA</h1>
-      <p class="credit">Created by Max Malinsky</p>
-      <p class="subtitle">Three tales, three fates</p>
-      <button id="begin-btn" class="begin-btn">Press ENTER to begin</button>
-      <p class="fine">Each tale takes about five minutes.</p>
-    </div>
+    <div id="title-art" class="title-art"></div>
+    <h1>Baba Yaga</h1>
+    <p class="credit">Created by Max Malinsky</p>
+    <p>Three tales, three fates.</p>
+    <button id="begin-btn">Start</button>
   </main>
 
   <!-- Character select -->
   <main id="select" class="screen" hidden>
-    <h2 class="screen-title">Whose tale will you tell?</h2>
+    <h2>Pick a character</h2>
     <div id="char-list" class="char-list"></div>
-    <p class="prompt-line">Type 1, 2 or 3<span class="cursor">_</span></p>
-    <div class="settings">
-      <label><input type="checkbox" id="animate-toggle"> Typewriter text</label>
+    <p>
       <button id="reset-progress" class="link-btn">Erase found endings</button>
-      <button id="back-title" class="link-btn">Back to title</button>
-    </div>
+      <button id="back-title" class="link-btn">Back</button>
+    </p>
   </main>
 
   <!-- Story -->
   <main id="story" class="screen" hidden>
     <header class="status-bar">
       <div id="hdr-portrait" class="hdr-portrait"></div>
-      <div class="hdr-mid">
-        <span id="hdr-name" class="hdr-name"></span>
-        <div id="progress" class="progress" role="img"></div>
-      </div>
-      <button id="menu-btn" class="menu-btn">[Esc] Menu</button>
+      <span id="hdr-name" class="hdr-name"></span>
+      <div id="progress" class="progress" role="img"></div>
+      <button id="menu-btn" class="menu-btn">Menu</button>
     </header>
 
     <article id="card" class="card">
       <div id="art" class="art"></div>
       <div id="story-text" class="story-text" tabindex="-1" aria-live="polite"></div>
-      <button id="skip-hint" class="skip-hint" hidden>Press SPACE to skip</button>
-      <p id="prompt" class="prompt-line" hidden>What is your choice?<span class="cursor">_</span></p>
+      <button id="skip-hint" hidden></button>
+      <p id="prompt" class="prompt-line" hidden>What do you do?</p>
       <div id="choices" class="choices" hidden></div>
     </article>
   </main>
 
-  <script src="story.js"></script>
-  <script src="characters.js"></script>
-  <script src="game.js"></script>
+  <script src="story.js?v=3"></script>
+  <script src="characters.js?v=3"></script>
+  <script src="game.js?v=3"></script>
 </body>
 </html>

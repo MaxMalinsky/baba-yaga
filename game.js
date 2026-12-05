@@ -2,7 +2,6 @@
 (() => {
   const $ = (sel) => document.querySelector(sel);
   const SAVE_KEY = "babayaga.endings.v2";
-  const PREF_KEY = "babayaga.animate";
   const CHAR_MS = 9; // typewriter speed
 
   const store = {
@@ -15,8 +14,7 @@
     },
   };
 
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let animate = store.get(PREF_KEY, !reducedMotion);
+  const animate = false; // rough draft: text appears all at once, no typing animation
   let found = store.get(SAVE_KEY, {});
 
   // `cause` holds the result/why of the choice that led to a death ending.
@@ -64,7 +62,6 @@
       btn.addEventListener("click", () => startStory(story.id));
       list.appendChild(btn);
     });
-    $("#animate-toggle").checked = animate;
   }
 
   /* ---------- story flow ---------- */
@@ -189,7 +186,6 @@
     startReveal(body, () => {
       $("#prompt").hidden = false;
       choices.hidden = false;
-      $("#skip-hint").hidden = true;
     });
 
     window.scrollTo(0, 0);
@@ -272,7 +268,6 @@
   const skip = () => reveal && reveal.finish();
   $("#story-text").addEventListener("click", skip);
   $("#art").addEventListener("click", skip);
-  $("#skip-hint").addEventListener("click", skip);
 
   document.addEventListener("keydown", (e) => {
     if (e.metaKey || e.ctrlKey || e.altKey) return;
@@ -304,10 +299,6 @@
 
   $("#begin-btn").addEventListener("click", () => { renderSelect(); show("select"); });
   $("#back-title").addEventListener("click", () => show("title"));
-  $("#animate-toggle").addEventListener("change", (e) => {
-    animate = e.target.checked;
-    store.set(PREF_KEY, animate);
-  });
   $("#reset-progress").addEventListener("click", (e) => {
     const b = e.currentTarget;
     if (!b.classList.contains("confirm")) {

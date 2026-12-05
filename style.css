@@ -1,92 +1,44 @@
-/* ROUGH DRAFT styles - placeholder look, to be polished later. */
-:root {
-  --bg: #000;
-  --fg: #ddd;
-  --accent: #ddd;
-}
-
-* { box-sizing: border-box; }
+/* ROUGH DRAFT styles - barebones placeholder look. */
+:root { --bg: #000; }
 [hidden] { display: none !important; }
 
 body {
   margin: 0;
   background: #000;
-  color: var(--fg);
-  font-family: "Courier New", monospace;
-  font-size: 17px;
-  line-height: 1.4;
+  color: #fff;
+  font-family: sans-serif;
+  font-size: 16px;
 }
 
-.screen { max-width: 700px; margin: 0 auto; padding: 16px; }
-
-button { font-family: inherit; font-size: inherit; cursor: pointer; }
+.screen { max-width: 640px; margin: 0 auto; padding: 16px; }
+.draft-label { margin: 0; padding: 4px 8px; background: #444; color: #fff; font-size: 12px; }
 
 img.pixel { display: block; width: 100%; height: auto; background: #fff; }
 
-/* Title */
-.title-wrap { text-align: center; padding-top: 40px; }
-.title-art { width: 240px; margin: 0 auto; }
-h1 { font-size: 40px; margin: 16px 0 4px; color: #fff; }
-.credit { color: #888; font-size: 14px; margin: 0; }
-.subtitle { margin: 16px 0; }
-.begin-btn { padding: 6px 14px; background: #ddd; color: #000; border: 1px solid #888; }
-.fine { color: #888; font-size: 14px; }
+.title-art { width: 160px; }
+.credit { color: #aaa; font-size: 14px; }
 
-/* Character select */
-.screen-title { text-align: center; font-size: 22px; }
-.char-list { display: grid; gap: 10px; }
-.char-row {
-  display: flex; gap: 12px; text-align: left;
-  background: #222; color: #ddd;
-  border: 1px solid #666;
-  padding: 8px;
-}
-.char-row:hover { background: #333; }
-.char-portrait { flex: 0 0 70px; }
+.char-list { display: grid; gap: 8px; }
+.char-row { display: flex; gap: 8px; text-align: left; padding: 6px; }
+.char-portrait { flex: 0 0 48px; }
 .char-info { display: flex; flex-direction: column; }
-.char-name { font-weight: bold; font-size: 18px; }
-.char-count { color: #888; font-size: 14px; }
-.ends { list-style: none; margin: 4px 0 0; padding: 0; font-size: 14px; color: #888; }
-.end-icon { margin-right: 4px; }
-.prompt-line { margin: 14px 0 6px; }
-#select .prompt-line { text-align: center; }
-.settings { margin-top: 16px; text-align: center; font-size: 14px; color: #888; }
-.settings > * { margin: 0 8px; }
-.link-btn { background: none; border: none; color: #888; text-decoration: underline; }
+.char-name .num { display: none; }
+.ends { list-style: none; margin: 4px 0 0; padding: 0; font-size: 13px; }
+.link-btn { margin-right: 8px; }
 
-/* Story */
-.status-bar { display: flex; align-items: center; gap: 10px; border-bottom: 1px solid #666; padding-bottom: 6px; margin-bottom: 12px; }
-.hdr-portrait { flex: 0 0 40px; }
-.hdr-mid { flex: 1; }
-.hdr-name { font-weight: bold; }
-.progress { display: flex; gap: 3px; margin-top: 2px; }
-.pip { width: 10px; height: 10px; border: 1px solid #888; }
-.pip.on { background: #888; }
-.menu-btn { background: #ddd; color: #000; border: 1px solid #888; padding: 2px 8px; }
+.status-bar { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+.hdr-portrait { flex: 0 0 32px; }
+.hdr-name { flex: 1; font-weight: bold; }
+.progress { display: none; }
 
-.card { border: 1px solid #666; padding: 12px; }
-.art { width: 260px; max-width: 100%; margin: 0 auto 12px; }
+.art { width: 200px; margin-bottom: 8px; }
 .art:empty { display: none; }
 .story-text { outline: none; }
-.para { margin: 0 0 12px; }
-.story-text.typing .para:not(.shown) { visibility: hidden; }
+.para { margin: 0 0 8px; }
 .line .tag { font-weight: bold; }
 
-.skip-hint { display: block; margin: 0 auto; background: none; border: none; color: #888; font-size: 14px; }
+.choices { display: grid; gap: 4px; justify-items: start; }
+.choice .num { margin-right: 6px; }
 
-.choices { display: grid; gap: 6px; }
-.choice {
-  display: flex; gap: 8px; text-align: left; width: 100%;
-  padding: 6px 8px;
-  background: #ddd; color: #000;
-  border: 1px solid #888;
-}
-.choice:hover { background: #fff; }
-
-/* Endings */
-.banner { text-align: center; font-size: 26px; margin: 4px 0; }
-.end-title { text-align: center; }
-.ending-death .banner { color: red; }
-.ending-win .banner { color: yellow; }
-.why .tag { font-weight: bold; }
-.closing { text-align: center; color: #888; }
+.banner { font-size: 22px; margin: 0 0 4px; }
+.end-title { font-weight: bold; }

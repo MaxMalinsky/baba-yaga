@@ -1,452 +1,197 @@
-// ROUGH DRAFT story text: short placeholder lines, to be fleshed out later.
-// Same structure as the full version: 3 endings per story (1 survive, 2 deaths).
+// ROUGH DRAFT stories: very simple versions that follow the project outline.
+// Each story: about 5-6 choices, 3 endings (1 survive, 2 deaths).
 //
 // Node shapes:
-//   { art, text: [ "narration" | { s: "speakerId", t: "line" } ], choices: [ { t, next, set?, if?, ifNot?, result?, why? } ] }
-//   { route: [ { if?, ifNot?, next, result?, why? } ] }
-//   { ending: "win" | "death", title, art, text: [...] }
+//   { art, text: [ "narration" | { s: "speakerId", t: "line" } ], choices: [ { t, next, result?, why? } ] }
+//   { ending: "win" | "death", title, art, text: [...], why? }
 
 const SPEAKERS = {
-  yaga:   { name: "Baba Yaga",        cls: "sp-yaga" },
-  aunt:   { name: "Your Aunt",        cls: "sp-kind" },
-  cat:    { name: "The Tomcat",       cls: "sp-cat" },
-  girl:   { name: "The Girl",         cls: "sp-kind" },
-  tsar:   { name: "The Tsar",         cls: "sp-kind" },
-  step:   { name: "Stepmother",       cls: "sp-yaga" },
-  pillar: { name: "The Stone Pillar", cls: "sp-stone" },
+  yaga: { name: "Baba Yaga", cls: "sp-yaga" },
+  maid: { name: "The Maid",  cls: "sp-kind" },
+  cat:  { name: "The Cat",   cls: "sp-cat" },
+  girl: { name: "The Girl",  cls: "sp-kind" },
+  tsar: { name: "The Tsar",  cls: "sp-kind" },
 };
 
 const CLOSINGS = ["The end."];
 
 const STORIES = {
-  /* ------------------------------------------------------------------ */
+  /* The Girl: lost in the forest. Obey Baba Yaga and her servants to survive. */
   girl: {
     id: "girl",
     name: "The Little Girl",
-    tagline: "A girl is sent into the woods.",
-    accent: "#ff5555",
-    steps: 9,
-    start: "g_start",
+    tagline: "A girl lost in the forest.",
+    accent: "#fff",
+    steps: 6,
+    start: "g1",
     nodes: {
-      g_start: {
-        art: "cottage",
-        text: ["Your stepmother sends you into the forest to get a needle and thread from her sister."],
-        choices: [
-          { t: "Visit your aunt first", next: "g_aunt" },
-          { t: "Go straight to the forest", next: "g_forest" },
-        ],
-      },
-
-      g_aunt: {
-        art: "cottage",
-        text: [{ s: "aunt", t: "Be kind to the birch, the gate, the dogs and the cat." }],
-        choices: [{ t: "Go to the forest", next: "g_forest", set: "advice" }],
-      },
-
-      g_forest: {
+      g1: {
         art: "hut",
-        text: ["You find a hut standing on chicken legs."],
+        text: ["You are lost in the forest and find a hut on chicken legs."],
         choices: [
-          { t: "Tell the hut to turn around", next: "g_gate" },
-          {
-            t: "Go back home", next: "d_g_forest",
-            result: "It gets dark and you get lost.",
-            why: "You turned away from the hut.",
-          },
+          { t: "Go in", next: "g2" },
+          { t: "Turn around", next: "d_g_lost", result: "It gets dark.", why: "You turned around." },
         ],
       },
-
-      g_gate: {
-        art: "gate",
-        text: ["A birch tree, a gate and two dogs block the way."],
-        choices: [
-          { t: "Use the ribbon, oil and bread", next: "g_inside", set: "gate", if: "advice" },
-          { t: "Give the dogs your bread", next: "g_inside", set: "gate", ifNot: "advice" },
-          { t: "Push past them", next: "g_inside" },
-        ],
-      },
-
-      g_inside: {
+      g2: {
         art: "yaga",
-        text: ["Baba Yaga tells you to weave.", "You hear her say she wants to eat you for breakfast."],
+        text: [{ s: "yaga", t: "Sit down and weave for me." }],
         choices: [
-          { t: "Keep weaving and ask the maid for help", next: "g_cat" },
-          {
-            t: "Ask Baba Yaga why", next: "d_g_yaga",
-            result: "She doesn't like questions.",
-            why: "You asked too many questions.",
-          },
-          {
-            t: "Run for the door", next: "d_g_yaga",
-            result: "The door disappears.",
-            why: "You ran without a plan.",
-          },
+          { t: "Obey and weave", next: "g3" },
+          { t: "Refuse", next: "d_g_eaten", result: "She gets angry.", why: "You didn't obey Baba Yaga." },
         ],
       },
-
-      g_cat: {
-        art: "cat",
-        text: ["A hungry cat watches you."],
+      g3: {
+        art: "girl",
+        text: [{ s: "maid", t: "Feed the cat and he will help you." }],
         choices: [
-          { t: "Give the cat your ham", next: "g_escape" },
-          {
-            t: "Kick the cat away", next: "d_g_yaga",
-            result: "The cat yowls and Baba Yaga comes.",
-            why: "You were mean to the cat.",
-          },
+          { t: "Feed the cat", next: "g4" },
+          { t: "Ignore her", next: "d_g_eaten", result: "Nobody helps you.", why: "You didn't listen to the maid." },
         ],
       },
-
-      g_escape: {
+      g4: {
         art: "cat",
-        text: [{ s: "cat", t: "Take this towel and comb. Throw them when she chases you." }],
-        choices: [{ t: "Run", next: "g_gate_route" }],
-      },
-
-      g_gate_route: {
-        route: [
-          { if: "gate", next: "g_chase" },
-          {
-            next: "d_g_forest",
-            result: "The gate slams and the dogs catch you.",
-            why: "You were mean to the gate and dogs.",
-          },
+        text: [{ s: "cat", t: "Take this towel and comb and run. Throw them if she chases you." }],
+        choices: [
+          { t: "Take them and run", next: "g5" },
+          { t: "Stay", next: "d_g_eaten", result: "Baba Yaga comes back.", why: "You didn't listen to the cat." },
         ],
       },
-
-      g_chase: {
+      g5: {
         art: "mortar",
         text: ["Baba Yaga is chasing you."],
         choices: [
-          { t: "Throw the towel", next: "g_chase2" },
-          {
-            t: "Just run", next: "d_g_forest",
-            result: "She catches you.",
-            why: "You didn't use the towel.",
-          },
+          { t: "Throw the towel", next: "g6" },
+          { t: "Keep running", next: "d_g_lost", result: "She catches you.", why: "You didn't use the towel." },
         ],
       },
-
-      g_chase2: {
+      g6: {
         art: "mortar",
-        text: ["The towel becomes a river, but she gets across."],
+        text: ["The towel becomes a river, but she is still coming."],
         choices: [
           { t: "Throw the comb", next: "w_girl" },
-          {
-            t: "Hide in a tree", next: "d_g_forest",
-            result: "She smells you.",
-            why: "You can't hide from Baba Yaga.",
-          },
+          { t: "Hide", next: "d_g_lost", result: "She finds you.", why: "You didn't use the comb." },
         ],
       },
-
-      w_girl: {
-        ending: "win",
-        art: "cottage",
-        title: "Home Again",
-        text: ["The comb becomes a forest and you make it home."],
-      },
-
-      d_g_yaga: {
-        ending: "death",
-        art: "yaga",
-        title: "Breakfast for Baba Yaga",
-        text: ["Baba Yaga eats you."],
-      },
-
-      d_g_forest: {
-        ending: "death",
-        art: "forest",
-        title: "Lost in the Black Forest",
-        text: ["You never make it home."],
-      },
+      w_girl: { ending: "win", art: "cottage", title: "Made It Home", text: ["The comb becomes a forest and you escape home."] },
+      d_g_eaten: { ending: "death", art: "yaga", title: "Eaten by Baba Yaga", text: ["Baba Yaga eats you."] },
+      d_g_lost: { ending: "death", art: "forest", title: "Lost in the Forest", text: ["You never get home."] },
     },
   },
 
-  /* ------------------------------------------------------------------ */
+  /* The Prince: chases the apple-stealing bird. Be brave and respectful to get help. */
   prince: {
     id: "prince",
     name: "The Prince",
-    tagline: "A prince chases a firebird.",
-    accent: "#ffff55",
-    steps: 10,
-    start: "p_start",
+    tagline: "A prince chases a strange bird.",
+    accent: "#fff",
+    steps: 6,
+    start: "p1",
     nodes: {
-      p_start: {
+      p1: {
         art: "apple",
-        text: ["A firebird is stealing your father's golden apples."],
-        choices: [
-          { t: "Grab its tail", next: "p_feather" },
-          { t: "Swing your sword", next: "p_nofeather" },
-        ],
+        text: ["A strange bird is stealing golden apples from the palace garden.", { s: "tsar", t: "Son, catch that bird!" }],
+        choices: [{ t: "Set off after the bird", next: "p2" }],
       },
-
-      p_feather: {
-        art: "feather",
-        text: ["You get a feather and set off to find the bird."],
-        choices: [{ t: "Ride out", next: "p_pillar" }],
-      },
-
-      p_nofeather: {
-        art: "apple",
-        text: ["The bird gets away, so you set off to find it."],
-        choices: [{ t: "Ride out", next: "p_pillar" }],
-      },
-
-      p_pillar: {
-        art: "pillar",
-        text: [{ s: "pillar", t: "Right: danger. Left: you go hungry. Middle: your horse goes hungry." }],
-        choices: [
-          { t: "Go right", next: "p_hut" },
-          { t: "Go left", next: "p_left" },
-          { t: "Go middle", next: "p_middle", set: "weakhorse" },
-        ],
-      },
-
-      p_left: {
-        art: "forest",
-        text: ["You get hungry but keep going."],
-        choices: [{ t: "Keep going", next: "p_hut" }],
-      },
-
-      p_middle: {
-        art: "forest",
-        text: ["Your horse gets weak but you keep going."],
-        choices: [{ t: "Keep going", next: "p_hut" }],
-      },
-
-      p_hut: {
+      p2: {
         art: "hut",
-        text: ["You find a hut on chicken legs."],
+        text: ["In the woods you find a hut on chicken legs."],
         choices: [
-          { t: "Go inside", next: "p_yaga" },
-          {
-            t: "Ride past", next: "d_p_yaga",
-            result: "The hut chases you.",
-            why: "You were scared to go in.",
-          },
+          { t: "Go in", next: "p3" },
+          { t: "Ride on", next: "d_p_lost", result: "The woods go on forever.", why: "You didn't go in." },
         ],
       },
-
-      p_yaga: {
+      p3: {
         art: "yaga",
-        text: [{ s: "yaga", t: "Who are you?" }],
+        text: [{ s: "yaga", t: "Who dares come into my hut?" }],
         choices: [
-          { t: "Ask her for food and rest", next: "p_morning" },
-          {
-            t: "Beg her not to eat you", next: "d_p_yaga",
-            result: "She thinks you are weak.",
-            why: "You weren't brave.",
-          },
-          {
-            t: "Insult her", next: "d_p_yaga",
-            result: "She gets angry.",
-            why: "You were rude.",
-          },
+          { t: "Bravely and politely ask for help", next: "p4" },
+          { t: "Run away scared", next: "d_p_eaten", result: "She grabs you.", why: "You weren't brave." },
+          { t: "Insult her", next: "d_p_eaten", result: "She gets angry.", why: "You weren't respectful." },
         ],
       },
-
-      p_morning: {
+      p4: {
         art: "yaga",
-        text: ["She feeds you and offers you three magic gifts."],
+        text: [{ s: "yaga", t: "Take this comb. Take the bird but not its cage." }],
         choices: [
-          { t: "Take the gifts", next: "p_advice", set: "gifts" },
-          { t: "Say no", next: "p_advice" },
+          { t: "Thank her and take the comb", next: "p5" },
+          { t: "Refuse her help", next: "d_p_lost", result: "You can't find the bird.", why: "You refused her help." },
         ],
       },
-
-      p_advice: {
-        art: "yaga",
-        text: [{ s: "yaga", t: "Take the bird, not the cage." }],
-        choices: [{ t: "Jump the wall", next: "p_wall_route" }],
-      },
-
-      p_wall_route: {
-        route: [
-          {
-            if: "weakhorse", next: "d_p_kingdom",
-            result: "Your horse is too weak to jump.",
-            why: "You took the middle road.",
-          },
-          { next: "p_cages" },
-        ],
-      },
-
-      p_cages: {
+      p5: {
         art: "cages",
-        text: ["The firebird is in a cage next to a golden cage."],
+        text: ["You find the bird in a golden cage."],
         choices: [
-          { t: "Take just the bird", next: "p_flee" },
-          {
-            t: "Take the golden cage too", next: "d_p_kingdom",
-            result: "Bells ring and guards come.",
-            why: "You took the cage.",
-          },
+          { t: "Take just the bird", next: "p6" },
+          { t: "Take the cage too", next: "d_p_lost", result: "Guards catch you.", why: "You took the cage." },
         ],
       },
-
-      p_flee: {
+      p6: {
         art: "firebird",
-        text: ["You get the bird, but an army chases you."],
-        choices: [{ t: "Ride home", next: "p_chase_route" }],
-      },
-
-      p_chase_route: {
-        route: [
-          { if: "gifts", next: "p_chase" },
-          {
-            next: "d_p_kingdom",
-            result: "The army catches you.",
-            why: "You didn't take the gifts.",
-          },
-        ],
-      },
-
-      p_chase: {
-        art: "firebird",
-        text: ["The army is getting closer."],
+        text: ["Guards are chasing you."],
         choices: [
-          { t: "Use the gifts", next: "w_prince" },
-          {
-            t: "Fight them", next: "d_p_kingdom",
-            result: "There are too many.",
-            why: "You didn't use the gifts.",
-          },
+          { t: "Throw the comb", next: "w_prince" },
+          { t: "Fight them", next: "d_p_lost", result: "There are too many.", why: "You didn't use the comb." },
         ],
       },
-
-      w_prince: {
-        ending: "win",
-        art: "firebird",
-        title: "The Firebird Comes Home",
-        text: ["The gifts stop the army and you bring the bird home."],
-      },
-
-      d_p_yaga: {
-        ending: "death",
-        art: "yaga",
-        title: "Supper for Baba Yaga",
-        text: ["Baba Yaga eats you."],
-      },
-
-      d_p_kingdom: {
-        ending: "death",
-        art: "cages",
-        title: "Captured in the Firebird’s Kingdom",
-        text: ["You are thrown in a dungeon."],
-      },
+      w_prince: { ending: "win", art: "firebird", title: "Caught the Bird", text: ["The comb becomes a forest and you bring the bird home."] },
+      d_p_eaten: { ending: "death", art: "yaga", title: "Eaten by Baba Yaga", text: ["Baba Yaga eats you."] },
+      d_p_lost: { ending: "death", art: "forest", title: "Never Came Home", text: ["You never make it back to the palace."] },
     },
   },
 
-  /* ------------------------------------------------------------------ */
+  /* The Cat: Baba Yaga's hungry servant. Help the stranger escape to win freedom. */
   cat: {
     id: "cat",
     name: "The Cat",
     tagline: "Baba Yaga's hungry cat.",
-    accent: "#55ff55",
-    steps: 6,
-    start: "c_start",
+    accent: "#fff",
+    steps: 5,
+    start: "c1",
     nodes: {
-      c_start: {
+      c1: {
         art: "cat",
-        text: ["You are Baba Yaga's cat and she never feeds you.", "A girl comes to the hut."],
+        text: ["You are Baba Yaga's hungry cat. A stranger comes to the hut."],
         choices: [
-          { t: "Watch her", next: "c_ham" },
-          { t: "Hiss at her", next: "c_hiss" },
+          { t: "Help the stranger", next: "c2" },
+          { t: "Stay loyal to Baba Yaga", next: "d_c_loyal" },
         ],
       },
-
-      c_hiss: {
+      c2: {
         art: "girl",
-        text: ["She isn't scared and offers you ham."],
-        choices: [
-          { t: "Eat the ham", next: "c_talk" },
-          { t: "Say no", next: "d_c_loyal" },
-        ],
-      },
-
-      c_ham: {
-        art: "girl",
-        text: ["She is sad but offers you ham."],
-        choices: [
-          { t: "Eat the ham", next: "c_talk" },
-          { t: "Say no", next: "d_c_loyal" },
-        ],
-      },
-
-      c_talk: {
-        art: "cat",
         text: [{ s: "girl", t: "How do I get out of here?" }],
         choices: [
-          { t: "Give her the towel and comb", next: "c_window" },
-          {
-            t: "Tell her to run", next: "d_c_pot",
-            result: "Baba Yaga catches her and smells ham on you.",
-            why: "She had nothing to stop Baba Yaga.",
-          },
+          { t: "Give her a towel and comb", next: "c3" },
+          { t: "Tell her to just run", next: "d_c_caught", result: "Baba Yaga catches her, then you.", why: "She had nothing to stop Baba Yaga." },
         ],
       },
-
-      c_window: {
+      c3: {
         art: "cat",
-        text: ["The girl runs away.", { s: "yaga", t: "Are you weaving, niece?" }],
+        text: ["The stranger runs.", { s: "yaga", t: "Is she still weaving?" }],
         choices: [
-          { t: "Pretend to be the girl", next: "c_rage" },
-          {
-            t: "Hide", next: "d_c_pot",
-            result: "Baba Yaga comes in right away.",
-            why: "The girl needed more time.",
-          },
+          { t: "Pretend to be her", next: "c4" },
+          { t: "Hide", next: "d_c_caught", result: "Baba Yaga finds out.", why: "You didn't cover for her." },
         ],
       },
-
-      c_rage: {
+      c4: {
         art: "yaga",
-        text: [{ s: "yaga", t: "Why did you let her go?" }],
+        text: [{ s: "yaga", t: "Why did you help her?" }],
         choices: [
-          { t: "Tell the truth", next: "c_out" },
-          {
-            t: "Lie", next: "d_c_pot",
-            result: "She smells the ham on you.",
-            why: "You lied.",
-          },
+          { t: "Tell the truth: you never fed me", next: "c5" },
+          { t: "Lie", next: "d_c_caught", result: "She knows you're lying.", why: "You lied." },
         ],
       },
-
-      c_out: {
-        art: "mortar",
-        text: ["Baba Yaga leaves to chase the girl and the gate is open."],
-        choices: [
-          { t: "Leave", next: "w_cat" },
-          {
-            t: "Stay", next: "d_c_pot",
-            result: "Baba Yaga comes back angry.",
-            why: "You didn't leave.",
-          },
-        ],
-      },
-
-      w_cat: {
-        ending: "win",
+      c5: {
         art: "gate",
-        title: "Nobody’s Servant",
-        text: ["You escape and live with the girl."],
+        text: ["Baba Yaga leaves to chase the stranger. The gate is open."],
+        choices: [
+          { t: "Run away", next: "w_cat" },
+          { t: "Stay", next: "d_c_caught", result: "She comes back angry.", why: "You stayed." },
+        ],
       },
-
-      d_c_pot: {
-        ending: "death",
-        art: "yaga",
-        title: "Into the Pot",
-        text: ["Baba Yaga puts you in the pot."],
-      },
-
-      d_c_loyal: {
-        ending: "death",
-        art: "cat",
-        title: "Loyal to the End",
-        why: "You said no to the only food you were offered.",
-        text: ["The girl gets eaten and you starve."],
-      },
+      w_cat: { ending: "win", art: "gate", title: "Free", text: ["You escape and are free."] },
+      d_c_caught: { ending: "death", art: "yaga", title: "Caught by Baba Yaga", text: ["Baba Yaga gets you."] },
+      d_c_loyal: { ending: "death", art: "cat", title: "Loyal to the End", why: "You stayed loyal to Baba Yaga.", text: ["Baba Yaga never feeds you and you starve."] },
     },
   },
 };
