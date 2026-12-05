@@ -45,5 +45,5 @@ img.pixel { display: block; width: 100%; height: auto; }
 .banner { font-size: 22px; margin: 0 0 4px; }
 .end-title { font-weight: bold; }
 
-button { font: inherit; border-radius: 6px; padding: 4px 10px; cursor: pointer; }
+button { font: inherit; color: #000; background: #e9e9ed; border: 1px solid #888; border-radius: 6px; padding: 4px 10px; cursor: pointer; -webkit-appearance: none; appearance: none; }
 img.pixel { border-radius: 4px; }
