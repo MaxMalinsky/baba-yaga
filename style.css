@@ -13,13 +13,13 @@ body {
 .screen { max-width: 640px; margin: 0 auto; padding: 16px; }
 .draft-label { margin: 0; padding: 4px 8px; background: #444; color: #fff; font-size: 12px; }
 
-img.pixel { display: block; width: 100%; height: auto; background: #fff; }
+img.pixel { display: block; width: 100%; height: auto; }
 
 .title-art { width: 160px; }
 .credit { color: #aaa; font-size: 14px; }
 
 .char-list { display: grid; gap: 8px; }
-.char-row { display: flex; gap: 8px; text-align: left; padding: 6px; }
+.char-row { display: flex; gap: 8px; text-align: left; padding: 6px; background: #222; color: #fff; border: 1px solid #666; }
 .char-portrait { flex: 0 0 48px; }
 .char-info { display: flex; flex-direction: column; }
 .char-name .num { display: none; }
