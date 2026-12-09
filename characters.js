@@ -23,9 +23,9 @@ const PORTRAITS = {
 const box = (inner) => `<svg viewBox="0 0 200 120">${inner}</svg>`;
 
 const SCENES = {
-  yaga: box(`<circle cx="100" cy="40" r="18" fill="#9c9" stroke="#fff"/><path d="M100 58 V96 M100 70 L80 84 M100 70 L120 84 M100 96 L86 116 M100 96 L114 116" stroke="#fff" stroke-width="3"/><text fill="#fff" x="100" y="12" font-size="10" text-anchor="middle">baba yaga</text>`),
+  yaga: box(`<circle cx="100" cy="40" r="18" fill="#9c9" stroke="#fff"/><path d="M100 58 V96 M100 70 L80 84 M100 70 L120 84 M100 96 L86 116 M100 96 L114 116" stroke="#fff" stroke-width="3"/><text fill="#fff" font-family="Helvetica, Arial, sans-serif" x="100" y="12" font-size="10" text-anchor="middle">baba yaga</text>`),
   hut: box(`<rect x="70" y="40" width="60" height="44" fill="#a65" stroke="#fff"/><path d="M64 40 L100 14 L136 40 Z" fill="#743" stroke="#fff"/><path d="M86 84 V112 M114 84 V112" stroke="orange" stroke-width="4"/>`),
-  gate: box(`<rect x="60" y="40" width="80" height="60" fill="none" stroke="#fff" stroke-width="3"/><path d="M60 40 L140 100" stroke="#fff" stroke-width="3"/><text fill="#fff" x="100" y="114" font-size="10" text-anchor="middle">gate</text>`),
+  gate: box(`<rect x="60" y="40" width="80" height="60" fill="none" stroke="#fff" stroke-width="3"/><path d="M60 40 L140 100" stroke="#fff" stroke-width="3"/><text fill="#fff" font-family="Helvetica, Arial, sans-serif" x="100" y="114" font-size="10" text-anchor="middle">gate</text>`),
   cat: box(`<g transform="translate(60 10)">${PORTRAITS.cat.replace(/<\/?svg[^>]*>/g, "")}</g>`),
   girl: box(`<g transform="translate(55 10)">${PORTRAITS.girl.replace(/<\/?svg[^>]*>/g, "")}</g>`),
   mortar: box(`<path d="M80 50 H120 L114 100 H86 Z" fill="#864" stroke="#fff"/><circle cx="100" cy="38" r="12" fill="#9c9" stroke="#fff"/><path d="M124 20 L134 100" stroke="#fff" stroke-width="3"/>`),
@@ -33,7 +33,7 @@ const SCENES = {
   cottage: box(`<rect x="70" y="50" width="60" height="50" fill="#c96" stroke="#fff"/><path d="M64 50 L100 20 L136 50 Z" fill="#963" stroke="#fff"/><rect x="92" y="74" width="16" height="26" fill="#630"/>`),
   apple: box(`<rect x="94" y="60" width="12" height="54" fill="#630"/><circle cx="100" cy="46" r="34" fill="green" stroke="#fff"/><circle cx="86" cy="40" r="5" fill="gold"/><circle cx="110" cy="52" r="5" fill="gold"/><circle cx="104" cy="30" r="5" fill="gold"/>`),
   feather: box(`<path d="M70 100 Q100 60 130 20" stroke="orange" stroke-width="8" fill="none"/>`),
-  pillar: box(`<rect x="88" y="30" width="24" height="80" fill="#aaa" stroke="#fff"/><text fill="#fff" x="100" y="22" font-size="10" text-anchor="middle">pillar</text>`),
+  pillar: box(`<rect x="88" y="30" width="24" height="80" fill="#aaa" stroke="#fff"/><text fill="#fff" font-family="Helvetica, Arial, sans-serif" x="100" y="22" font-size="10" text-anchor="middle">pillar</text>`),
   cages: box(`<rect x="30" y="40" width="30" height="40" fill="none" stroke="gold" stroke-width="2"/><rect x="85" y="40" width="30" height="40" fill="none" stroke="#aaa" stroke-width="2"/><rect x="140" y="40" width="30" height="40" fill="none" stroke="#b63" stroke-width="2"/><circle cx="155" cy="62" r="8" fill="orange"/>`),
   firebird: box(`<ellipse cx="100" cy="60" rx="30" ry="16" fill="orange" stroke="#fff"/><circle cx="130" cy="48" r="9" fill="orange" stroke="#fff"/><path d="M70 60 L40 80 L46 60 Z" fill="red"/>`),
 };
