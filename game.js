@@ -79,6 +79,16 @@
     goTo(state.story.start);
   }
 
+  // Random order each time a scene is shown, so the right choice isn't always first.
+  function shuffle(list) {
+    const a = [...list];
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
   const passes = (c) => (!c.if || state.flags.has(c.if)) && (!c.ifNot || !state.flags.has(c.ifNot));
 
   function resolve(id) {
@@ -171,7 +181,7 @@
       buttons.push({ t: "Start this story over", fn: () => startStory(state.story.id) });
       buttons.push({ t: "Choose another character", fn: () => { renderSelect(); show("select"); } });
     } else {
-      buttons = node.choices.filter(passes).map((c) => ({ t: c.t, fn: () => choose(c) }));
+      buttons = shuffle(node.choices.filter(passes)).map((c) => ({ t: c.t, fn: () => choose(c) }));
     }
 
     buttons.forEach((b, i) => {
